@@ -1,0 +1,117 @@
+<!-- 
+Máy tính cơ bản
+Input(Đầu vào): Toán hạng a, b, toán tử
+Output(Đầu ra): Kết quả
+Process(Các bước xử lý): 
+    - Nhập toán hạng a, b
+    - Lấy phép toán
+    - Tính toán
+    - In kết quả 
+
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    #toan-tu{
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+
+    button{
+        width: 70px;
+        height: 30px;
+    }
+</style>
+<body>
+    <form>
+        <fieldset>
+            <legend>Máy tính cơ bản</legend>
+            <input type="number" id="soA" placeholder="Nhập số a" value="10">
+            
+            <!-- <label for="">Nhập số b</label> -->
+            <input type="number" id="soB" placeholder="Nhập số b" value="5">
+            <div id="toan-tu">
+                <button type="button" onclick="tinhToan('+')">+</button>
+                <button type="button" onclick="tinhToan('-')">-</button>
+                <button type="button" onclick="tinhToan('*')">x</button>
+                <button type="button" onclick="tinhToan('/')">/</button>
+            </div>
+            Kết quả: <span id="ket-qua">0</span>
+        </fieldset>
+    </form>
+
+    <script>
+        let inputA = document.getElementById("soA");
+        let inputB = document.getElementById("soB");
+        let ketQuaLabel = document.getElementById("ket-qua");
+
+        function tinhToan(phepTinh){
+            // alert(phepTinh);
+            // let test = eval("3 + 5 - 1 * 2")
+            // alert(test)
+            let ketQua = 0;
+            let a = Number(inputA.value);
+            let b = Number(inputB.value);
+            // if(phepTinh == "x"){
+            //     phepTinh = "*";
+            // }
+
+            let kq = eval(a + phepTinh + b);
+
+            // if(phepTinh == "+"){
+            //     ketQua = a + b;
+            // }
+            // if(phepTinh == "-"){
+            //     ketQua = a - b;
+            // }
+            // if(phepTinh == "x"){
+            //     ketQua = a * b;
+            // }
+            // if(phepTinh == "/"){
+            //     ketQua = a / b;
+            // }
+
+            ketQuaLabel.innerHTML = "<strong>"+kq+"</strong>";
+        }
+
+        function cong(){
+            // let a = +document.getElementById("soA").value;
+            // let b = +document.getElementById("soB").value;
+            // a = parseInt(a);
+            // b = parseInt(b);
+            let ketQua = Number(inputA.value) + Number(inputB.value);
+            ketQuaLabel.innerHTML = "<strong>"+ketQua+"</strong>";
+        }
+
+        function chia(){
+            // let a = +document.getElementById("soA").value;
+            // let b = +document.getElementById("soB").value;
+            // a = parseInt(a);
+            // b = parseInt(b);
+            let ketQua = Number(inputA.value) / Number(inputB.value);
+            ketQuaLabel.innerHTML = "<strong>"+ketQua+"</strong>";
+        }
+        function tru(){
+            // let a = +document.getElementById("soA").value;
+            // let b = +document.getElementById("soB").value;
+            // a = parseInt(a);
+            // b = parseInt(b);
+            let ketQua = Number(inputA.value) - Number(inputB.value);
+            ketQuaLabel.innerHTML = "<strong>"+ketQua+"</strong>";
+        }
+        function nhan(){
+            // let a = +document.getElementById("soA").value;
+            // let b = +document.getElementById("soB").value;
+            // a = parseInt(a);
+            // b = parseInt(b);
+            let ketQua = Number(inputA.value) * Number(inputB.value);
+            ketQuaLabel.innerHTML = "<strong>"+ketQua+"</strong>";
+        }
+    </script>
+</body>
+</html>

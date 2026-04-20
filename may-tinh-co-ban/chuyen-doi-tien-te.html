@@ -1,0 +1,64 @@
+<!-- 
+Chuyển đổi tiền tệ 
+Input:
+- Số tiền
+- Đơn vị tiền tệ
+- Đơn vị tiền tệ muốn chuyển đổi
+Output:
+- Số tiền sau khi chuyển đổi
+
+Ví dụ:
+Input:
+- Số tiền: 1000
+- Đơn vị tiền tệ: usd
+- Đơn vị tiền tệ muốn chuyển đổi: vnd
+Output:
+- Số tiền sau khi chuyển đổi: 26.333.000đ
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuyển đổi tiền tệ</title>
+</head>
+<body>
+    <form>
+        <fieldset>
+            <legend>Chuyển đổi tiền tệ</legend>
+            <input type="text" id="so-tien" placeholder="Nhập số tiền">
+            <select id="tu">
+                <option value="1">USD</option>
+                <option value="26333">VND</option>
+                <option value="0.85">EURO</option>
+            </select>
+            <select id="den">
+                <option value="1">USD</option>
+                <option selected value="26333">VND</option>
+                <option value="0.85">EURO</option>
+            </select>
+        
+            <button type="button" onclick="chuyenDoiTienTe()">Đổi tiền</button>
+            Kết quả: <span id="ket-qua">0</span>
+        </fieldset>
+    </form>
+    <script>
+        function chuyenDoiTienTe() { 
+            let soTien = document.getElementById("so-tien").value;
+            let tu = document.getElementById("tu").value;
+            let den = document.getElementById("den").value;
+            let ketQua = 0;
+            // if(tu == "usd" && den == "vnd"){
+            //     ketQua = soTien * 26333;
+            // }
+            // if(tu == "vnd" && den == "usd"){
+            //     ketQua = soTien / 26333;
+            //     ketQua = ketQua.toFixed(2);
+            // }
+            ketQua = (soTien * den) / tu;
+            document.getElementById("ket-qua").innerHTML = ketQua;
+        
+        }
+    </script>
+</body>
+</html>
